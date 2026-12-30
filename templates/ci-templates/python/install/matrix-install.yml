@@ -12,10 +12,10 @@ on:
       - '.github/workflows/matrix-install.yml'
 jobs:
   matrix-install:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        python-versions: '3.x' # Change to specific versions like '3.8', '3.9', etc.
+        python-version: ['3.11', '3.12', '3.13']
         os: [ubuntu-latest, windows-latest, macos-latest]
 
     steps:
@@ -31,7 +31,7 @@ jobs:
 
       # Install dependencies
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt pytest
 
       # Run tests
       - name: Run tests

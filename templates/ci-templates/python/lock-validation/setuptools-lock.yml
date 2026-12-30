@@ -38,4 +38,6 @@ jobs:
 
       # Validate that requirements.txt is in sync with requirements.in
       - name: Validate setuptools lock file
-        run: pip-compile --check
+        run: |
+          pip-compile --quiet --output-file requirements.txt requirements.in
+          git diff --exit-code requirements.txt

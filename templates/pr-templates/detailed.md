@@ -18,7 +18,7 @@ Please fill out the sections below to help us review your pull request efficient
 - [ ] Other (please describe):
 
 ## Related Issues
-<!-- Link to relevant issues using the GitHub syntax -->
+<!-- Link to relevant issues using closing keywords -->
 Fixes #
 Closes #
 Related to #

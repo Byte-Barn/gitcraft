@@ -35,7 +35,7 @@ jobs:
       # Upload coverage report to Codecov
       - name: Upload Coverage Report to Codecov
         uses: codecov/codecov-action@v3
-          with:
-            file: coverage.xml
-            token: ${{ secrets.CODECOV_TOKEN }}
+        with:
+          file: coverage.xml
+          token: ${{ secrets.CODECOV_TOKEN }}
             
