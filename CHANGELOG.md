@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- Bump version to 0.2.0 by @RafaelJohn9
+- Update CHANGELOG [skip ci] by @github-actions[bot]
+- GitLab support, CI templates, undo and dry run by @RafaelJohn9 in [#160](https://github.com/Byte-Barn/gitcraft/pull/160)
+- Update documentation for v0.1.4 [skip ci] by @github-actions[bot]
+- Update CHANGELOG [skip ci] by @github-actions[bot]
+
+### Fixed
+- Repair broken CI templates and issue forms by @RafaelJohn9
+
+## [Unreleased]
+
+### Changed
 - GitLab support, CI templates, undo and dry run by @RafaelJohn9 in [#160](https://github.com/Byte-Barn/gitcraft/pull/160)
 - Update documentation for v0.1.4 [skip ci] by @github-actions[bot]
 - Update CHANGELOG [skip ci] by @github-actions[bot]
