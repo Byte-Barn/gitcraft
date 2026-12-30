@@ -1,17 +1,18 @@
+use crate::commands::shared::{self, Kind};
+use crate::utils::platform::Platform;
 use crate::utils::pretty_print;
-use crate::utils::progress;
-use crate::utils::remote::Fetcher;
-
-use super::GITHUB_RAW_BASE;
 
 #[derive(clap::Args, Debug, Clone)]
 pub struct PreviewArgs {
-    #[arg(allow_hyphen_values = true)]
     pub templates: Vec<String>,
 
     /// Disable colored output
     #[arg(long = "no-color")]
     pub no_color: bool,
+
+    /// Which version to show (worked out from your repository if not given)
+    #[arg(long, value_enum)]
+    pub platform: Option<Platform>,
 }
 
 impl super::Runnable for PreviewArgs {
@@ -22,28 +23,24 @@ impl super::Runnable for PreviewArgs {
             ));
         }
 
+        let (platform, why) = Platform::detect(self.platform);
+        eprintln!("Platform: {} ({})", platform.name(), why);
+        let files = shared::available(Kind::Issue, platform)?;
+
         for template_name in &self.templates {
-            preview_single_template(template_name, self.no_color)?;
+            let (file_name, content) = shared::fetch(Kind::Issue, platform, template_name, &files)?;
+            print_template(template_name, &file_name, &content, self.no_color);
         }
 
         Ok(())
     }
 }
 
-fn preview_single_template(template: &str, no_color: bool) -> anyhow::Result<()> {
-    let fetcher = Fetcher::new();
-    let url = format!("{}/issue-templates/{}.yml", GITHUB_RAW_BASE, template);
-
-    let pb = progress::spinner(&format!("Fetching issue template: {}", template));
-    let content = fetcher.fetch_content(&url)?;
-    let msg = format!("Successfully fetched issue template: {}", template);
-    pb.set_message(msg);
-    pb.finish_and_clear();
-
+fn print_template(_template: &str, file_name: &str, content: &str, no_color: bool) {
     if no_color {
         println!("{}", content);
     } else {
-        pretty_print::print_highlighted("yml", &content);
+        let extension = file_name.rsplit('.').next().unwrap_or("");
+        pretty_print::print_highlighted(extension, content);
     }
-    Ok(())
 }

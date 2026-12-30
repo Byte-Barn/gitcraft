@@ -4,7 +4,7 @@ use crate::utils::get_comment;
 use crate::utils::manifest_navigator::ManifestNavigator;
 use crate::utils::remote::Fetcher;
 
-use super::GITHUB_RAW_BASE;
+use crate::utils::templates;
 
 #[derive(clap::Args, Clone, Debug)]
 pub struct ListArgs {
@@ -20,7 +20,7 @@ impl super::Runnable for ListArgs {
 fn list_all_pr_templates() -> anyhow::Result<()> {
     let fetcher = Fetcher::new();
 
-    let manifest_url = format!("{}/pr-templates/manifest.yml", GITHUB_RAW_BASE);
+    let manifest_url = format!("{}/pr-templates/manifest.yml", templates::base_url());
     let manifest_navigator = ManifestNavigator::new(&manifest_url)?;
     let template_entries = manifest_navigator.list_entries()?;
 

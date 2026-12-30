@@ -111,6 +111,22 @@ gitcraft preview pr-template
 gitcraft list licenses
 ```
 
+#### CI jobs for GitHub and GitLab
+
+```bash
+gitcraft list ci              # what is available
+gitcraft add ci ruff pytest   # GitHub or GitLab is detected from your repository
+gitcraft add ci lint          # a whole group
+```
+
+Issue and merge request templates follow the platform too (`gitcraft add mr default`).
+
+```bash
+gitcraft add ci ruff --dry-run   # see what would change
+gitcraft undo                    # take back the last add
+gitcraft completions bash        # also zsh, fish, powershell, elvish
+```
+
 #### Old Syntax (Still Supported Temporarily)
 
 ```sh

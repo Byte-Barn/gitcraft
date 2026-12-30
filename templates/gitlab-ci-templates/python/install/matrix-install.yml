@@ -1,0 +1,19 @@
+# Test installation on several Python versions
+install-matrix-install:
+  image: python:$PYTHON_VERSION
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: &changes
+        - "**/*.py"
+        - ".gitlab/ci/install-matrix-install.yml"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+      changes: *changes
+  parallel:
+    matrix:
+      - PYTHON_VERSION: ["3.11", "3.12", "3.13"]
+  script:
+    - pip install -r requirements.txt
+    - pip install pytest
+    - pytest

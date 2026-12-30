@@ -1,0 +1,15 @@
+# Static security analysis with Bandit
+security-bandit:
+  image: python:3
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: &changes
+        - "**/*.py"
+        - ".gitlab/ci/security-bandit.yml"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+      changes: *changes
+  script:
+    - pip install bandit
+    - bandit -r . --quiet

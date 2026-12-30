@@ -1,0 +1,17 @@
+# Check that dependencies resolve without conflicts
+dependency-pip-check:
+  image: python:3
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: &changes
+        - "**/*.py"
+        - ".gitlab/ci/dependency-pip-check.yml"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+      changes: *changes
+  script:
+    - pip install pip-tools
+    - pip-compile --output-file requirements.txt requirements.in
+    - pip install -r requirements.txt
+    - pip check

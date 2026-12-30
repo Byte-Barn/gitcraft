@@ -1,10 +1,12 @@
 use anyhow::Result;
 use clap::Subcommand;
-use crate::commands::{gitignore, issue, license, pr};
+use crate::commands::{ci, gitignore, issue, license, pr};
 
 /// Subcommands for `gitcraft add ...`
 #[derive(Subcommand)]
 pub enum Command {
+    /// Add ready-made CI jobs (GitHub Actions or GitLab CI)
+    Ci(ci::add::AddArgs),
     /// Add gitignore templates
     Gitignore(gitignore::add::AddArgs),
 
@@ -13,7 +15,7 @@ pub enum Command {
     IssueTemplate(issue::add::AddArgs),
 
     /// Add a pull request template
-    #[command(name = "pr-template", alias = "pr")]
+    #[command(name = "pr-template", aliases = ["pr", "mr", "mr-template"])]
     PrTemplate(pr::add::AddArgs),
 
     /// Add a license
@@ -23,6 +25,7 @@ pub enum Command {
 impl Command {
     pub fn execute(&self) -> Result<()> {
         match self {
+            Self::Ci(args) => ci::Command::Add((*args).clone()).execute(),
             Self::Gitignore(args) => gitignore::Command::Add((*args).clone()).execute(),
             Self::IssueTemplate(args) => issue::Command::Add((*args).clone()).execute(),
             Self::PrTemplate(args) => pr::Command::Add((*args).clone()).execute(),

@@ -16,3 +16,9 @@ mod issue_tests;
 
 #[path = "integration/pr_tests.rs"]
 mod pr_tests;
+
+#[path = "integration/ci_tests.rs"]
+mod ci_tests;
+
+#[path = "integration/platform_tests.rs"]
+mod platform_tests;

@@ -1,0 +1,18 @@
+# Check that requirements.txt matches requirements.in
+lock-validation-setuptools-lock:
+  image: python:3
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: &changes
+        - "**/*.py"
+        - "requirements.in"
+        - "requirements.txt"
+        - ".gitlab/ci/lock-validation-setuptools-lock.yml"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+      changes: *changes
+  script:
+    - pip install pip-tools
+    - pip-compile --quiet --output-file requirements.txt requirements.in
+    - git diff --exit-code requirements.txt
