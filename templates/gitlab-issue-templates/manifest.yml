@@ -1,0 +1,14 @@
+# Manifest file for GitLab issue templates
+
+type: issue
+templates:
+  - bug.md
+  - chore.md
+  - community.md
+  - docs.md
+  - dx.md
+  - feature.md
+  - refactor.md
+  - support.md
+  - technical-debt.md
+  - test.md

@@ -1,0 +1,19 @@
+# Build a Python package with Poetry
+build-poetry:
+  image: python:3
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: &changes
+        - "**/*.py"
+        - ".gitlab/ci/build-poetry.yml"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+      changes: *changes
+  artifacts:
+    paths:
+      - dist/
+  script:
+    - pip install poetry
+    - poetry install --no-interaction --no-root
+    - poetry build --no-interaction

@@ -63,6 +63,11 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: 'doc',
+          id: 'commands/ci',
+          label: 'CI Templates',
+        },
+        {
+          type: 'doc',
           id: 'commands/overview',
           label: 'All Commands Overview',
         },

@@ -5,6 +5,7 @@ use colored::*;
 
 use crate::utils::cache::{Cache, CacheManager};
 use crate::utils::file;
+use crate::utils::journal;
 use crate::utils::progress;
 use crate::utils::remote::Fetcher;
 
@@ -116,7 +117,7 @@ fn download_all_templates(
                 });
 
             if force && dest_path.exists() {
-                std::fs::remove_file(&dest_path)?;
+                journal::remove(&dest_path)?;
             }
 
             let msg = format!("Downloading gitignore template: {}", remote_filename);
@@ -135,7 +136,7 @@ fn download_all_templates(
             .unwrap_or_else(|| Path::new(OUTPUT_BASE_PATH).join(OUTPUT).join(".gitignore"));
 
         if force && dest_path.exists() {
-            std::fs::remove_file(&dest_path)?;
+            journal::remove(&dest_path)?;
         }
 
         for (key, rel_path_entry) in cache.entries.iter() {
@@ -151,11 +152,13 @@ fn download_all_templates(
             file::append_file(&section, &dest_path, None)?;
         }
 
-        println!(
-            "{} Downloaded and merged all gitignore templates to {}",
-            "✓".green(),
-            dest_path.display()
-        );
+        if !journal::dry_run() {
+            println!(
+                "{} Downloaded and merged all gitignore templates to {}",
+                "✓".green(),
+                dest_path.display()
+            );
+        }
     }
 
     Ok(())
@@ -232,12 +235,14 @@ fn download_templates(
                 file::save_file(&section, &dest_path, force)?;
             }
 
-            println!(
-                "{} Added gitignore template: {} to {}",
-                "✓".green(),
-                template_name,
-                dest_path.display()
-            );
+            if !journal::dry_run() {
+                println!(
+                    "{} Added gitignore template: {} to {}",
+                    "✓".green(),
+                    template_name,
+                    dest_path.display()
+                );
+            }
         }
     } else if output.len() == 1 {
         // Merge all templates into one file, but skip invalid templates and collect errors

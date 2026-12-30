@@ -1,23 +1,19 @@
 use std::fs;
-use std::io::Write;
 use std::path::{Path, PathBuf};
 
 use anyhow::Result;
 use colored::*;
 
+use crate::utils::journal;
+
 /// Save content to a file with path resolution middleware
 pub fn save_file(content: &str, filepath: &Path, force: bool) -> Result<()> {
     let resolved_path = resolve_output_path(filepath)?;
 
-    // Create parent directories only if the path starts with .github
-    if filepath.starts_with(".github") {
+    // Outside the platform's folders, the directory must already exist
+    if !is_repo_path(filepath) {
         if let Some(parent) = resolved_path.parent() {
-            fs::create_dir_all(parent)?;
-        }
-    } else {
-        // Check if parent directory exists, error if it doesn't
-        if let Some(parent) = resolved_path.parent() {
-            if !parent.exists() {
+            if !parent.as_os_str().is_empty() && !parent.exists() {
                 return Err(anyhow::anyhow!(
                     "Directory '{}/' does not exist. \nPlease run this command from within a git repository or create the missing dir.",
                     parent.display()
@@ -48,9 +44,13 @@ pub fn save_file(content: &str, filepath: &Path, force: bool) -> Result<()> {
         ));
     }
 
-    fs::write(resolved_path, content)?;
-
-    println!("{} {} - has been added.", "✓".green(), display_path);
+    if journal::dry_run() {
+        let verb = if resolved_path.exists() { "overwrite" } else { "add" };
+        println!("Would {} {}", verb, display_path);
+    } else {
+        journal::write(&resolved_path, content)?;
+        println!("{} {} - has been added.", "✓".green(), display_path);
+    }
     Ok(())
 }
 
@@ -64,58 +64,37 @@ pub fn append_file(content: &str, filepath: &Path, line_position: Option<usize>)
         return save_file(content, filepath, false);
     }
 
-    // Display the resolved path relative to the repo root or current directory
-    let _display_path = if let Ok(repo_root) = find_repo_root() {
-        match resolved_path.strip_prefix(&repo_root) {
-            Ok(rel_path) => rel_path.display().to_string(),
-            Err(_) => resolved_path.display().to_string(),
-        }
-    } else if let Ok(current_dir) = std::env::current_dir() {
-        match resolved_path.strip_prefix(&current_dir) {
-            Ok(rel_path) => rel_path.display().to_string(),
-            Err(_) => resolved_path.display().to_string(),
-        }
-    } else {
-        resolved_path.display().to_string()
-    };
-
+    let mut existing = fs::read_to_string(&resolved_path)?;
     match line_position {
-        None => {
-            // Simple append at the end
-            let mut file = fs::OpenOptions::new()
-                .create(true)
-                .append(true)
-                .open(&resolved_path)?;
-            file.write_all(content.as_bytes())?;
-        }
+        None => existing.push_str(content),
         Some(line_num) => {
-            // Read existing content, insert at specified line, then write back
-            let existing = if resolved_path.exists() {
-                fs::read_to_string(&resolved_path)?
-            } else {
-                String::new()
-            };
-
             let mut lines: Vec<&str> = existing.lines().collect();
             let insert_pos = line_num.min(lines.len());
-
-            // Insert content lines at the specified position
             for (i, line) in content.lines().enumerate() {
                 lines.insert(insert_pos + i, line);
             }
-
-            // Write the modified content back to file
-            fs::write(&resolved_path, lines.join("\n"))?;
+            existing = lines.join("\n");
         }
     }
 
-    Ok(())
+    if journal::dry_run() {
+        println!("Would append to {}", resolved_path.display());
+        return Ok(());
+    }
+    journal::write(&resolved_path, &existing)
+}
+
+/// Paths that belong to the hosting platform and are relative to the repo root
+fn is_repo_path(filepath: &Path) -> bool {
+    [".github", ".gitlab", ".gitlab-ci.yml"]
+        .iter()
+        .any(|p| filepath.starts_with(p))
 }
 
 /// Middleware function to resolve the output path
-/// If the path starts with .github, it finds the repo root and prepends it
-fn resolve_output_path(filepath: &Path) -> Result<PathBuf> {
-    if filepath.starts_with(".github") {
+/// Platform paths are placed under the repository root
+pub fn resolve_output_path(filepath: &Path) -> Result<PathBuf> {
+    if is_repo_path(filepath) {
         // Find repository root by looking for .git directory
         let repo_root = find_repo_root()?;
         Ok(repo_root.join(filepath))

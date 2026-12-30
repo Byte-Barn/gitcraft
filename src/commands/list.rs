@@ -1,6 +1,7 @@
 use anyhow::Result;
 use clap::Subcommand;
 
+use crate::commands::ci;
 use crate::commands::gitignore;
 use crate::commands::issue;
 use crate::commands::license;
@@ -9,6 +10,8 @@ use crate::commands::pr;
 /// Subcommands for `gitcraft list ...`
 #[derive(Subcommand)]
 pub enum Command {
+    /// List available CI templates
+    Ci(ci::list::ListArgs),
     /// List available gitignore templates
     #[command(alias = "gitignores")]
     Gitignore(gitignore::list::ListArgs),
@@ -26,6 +29,7 @@ pub enum Command {
 impl Command {
     pub fn execute(&self) -> Result<()> {
         match self {
+            Self::Ci(args) => ci::Command::List(args.clone()).execute(),
             Self::Gitignore(args) => gitignore::Command::List(args.clone()).execute(),
             Self::Issue(args) => issue::Command::List(args.clone()).execute(),
             Self::License(args) => license::Command::List(args.clone()).execute(),
