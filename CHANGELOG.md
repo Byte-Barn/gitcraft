@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- Update CHANGELOG [skip ci] by @github-actions[bot]
+
+## [0.2.0] - 2026-12-30
+
+### Changed
 - Bump version to 0.2.0 by @RafaelJohn9
 - Update CHANGELOG [skip ci] by @github-actions[bot]
 - GitLab support, CI templates, undo and dry run by @RafaelJohn9 in [#160](https://github.com/Byte-Barn/gitcraft/pull/160)
@@ -16,21 +21,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Repair broken CI templates and issue forms by @RafaelJohn9
-
-## [Unreleased]
-
-### Changed
-- GitLab support, CI templates, undo and dry run by @RafaelJohn9 in [#160](https://github.com/Byte-Barn/gitcraft/pull/160)
-- Update documentation for v0.1.4 [skip ci] by @github-actions[bot]
-- Update CHANGELOG [skip ci] by @github-actions[bot]
-
-### Fixed
-- Repair broken CI templates and issue forms by @RafaelJohn9
-
-## [Unreleased]
-
-### Changed
-- Update CHANGELOG [skip ci] by @github-actions[bot]
 
 ## [0.1.4] - 2025-12-28
 
@@ -680,7 +670,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * @actions-user made their first contribution
 * @dcccalvin made their first contribution
 * @Copilot made their first contribution
-[unreleased]: https://github.com/Byte-Barn/gitcraft/compare/v0.1.4..HEAD
+[unreleased]: https://github.com/Byte-Barn/gitcraft/compare/v0.2.0..HEAD
+[0.2.0]: https://github.com/Byte-Barn/gitcraft/compare/v0.1.4..v0.2.0
 [0.1.4]: https://github.com/Byte-Barn/gitcraft/compare/v0.1.3..v0.1.4
 [0.1.3]: https://github.com/Byte-Barn/gitcraft/compare/v0.1.2..v0.1.3
 [0.1.2]: https://github.com/Byte-Barn/gitcraft/compare/v0.1.1..v0.1.2
