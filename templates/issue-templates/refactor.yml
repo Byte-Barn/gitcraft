@@ -22,9 +22,9 @@ body:
       label: Refactor Category
       description: Select the category that best describes the refactor request. If none apply, select "_No Response_".
       options:
-        - Readability: Improve code clarity and structure
-        - Performance: Optimize for speed or resource usage
-        - Maintainability: Simplify future updates and changes
+        - "Readability: Improve code clarity and structure"
+        - "Performance: Optimize for speed or resource usage"
+        - "Maintainability: Simplify future updates and changes"
         - _No Response_
     validations:
       required: true

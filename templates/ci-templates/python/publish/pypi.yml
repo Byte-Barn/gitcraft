@@ -4,14 +4,7 @@ name: Publish Python Package to PyPI
 on:
   push:
     tags:
-      - 'v*'  # Trigger on version tags (e.g., v1.0.0)
-    paths:
-      - '**.py'                           # Trigger on Python file changes
-      - '.github/workflows/publish-pypi.yml'  # Trigger on workflow file changes
-  pull_request:
-    paths:
-      - '**.py'
-      - '.github/workflows/publish-pypi.yml'
+      - 'v*'  # Trigger on version tags only (e.g., v1.0.0)
 
 jobs:
   publish-pypi:

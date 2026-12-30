@@ -17,13 +17,13 @@ body:
     attributes:
       label: Subcategory
       description: Select the subcategory that best describes the technical debt issue. If none apply, select "_No Response_".
-    options:
-      - Code Structure
-      - Performance
-      - Testing
-      - Documentation
-      - Other
-      - _No Response_
+      options:
+        - Code Structure
+        - Performance
+        - Testing
+        - Documentation
+        - Other
+        - _No Response_
     validations:
       required: true
       

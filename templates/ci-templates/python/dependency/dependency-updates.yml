@@ -26,10 +26,10 @@ jobs:
         with:
           python-version: '3.x'
 
-      # Install Dependabot
-      - name: Install Dependabot
-        run: pip install dependabot
+      # Install dependencies
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
-      # Run Dependabot
-      - name: Run Dependabot
-        run: dependabot update
+      # List packages that have newer releases
+      - name: List outdated dependencies
+        run: pip list --outdated
